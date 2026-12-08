@@ -53,7 +53,7 @@ prisma/                  # schema.prisma + seed
 
 - **Renderizado de contenido**: `components/ui/MarkdownContent.tsx` convierte el Markdown guardado en `BlogPost.content` a HTML (encabezados, listas, tablas, código, citas, enlaces) sin librerías externas.
 - **Autenticación admin**: NextAuth v5 con proveedor de credenciales; el middleware protege todas las rutas bajo `/admin` y `/api/admin`.
-- **Datos**: el portafolio y el blog se sirven desde Postgres vía Prisma (a diferencia del [portafolio personal](https://github.com/IvanSolis2003), que los tiene hardcodeados).
+- **Datos**: el portafolio y el blog se sirven desde Postgres vía Prisma (a diferencia del [portafolio personal](https://dev.iasmtech.com), que los tiene hardcodeados).
 
 ## Modelo de datos
 
