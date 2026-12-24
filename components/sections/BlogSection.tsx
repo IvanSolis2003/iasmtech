@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -95,17 +96,12 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                 >
                   <Box sx={{ position: 'relative', overflow: 'hidden', height: 180 }}>
                     {post.imageUrl ? (
-                      <Box
-                        component="img"
+                      <Image
                         src={post.imageUrl}
                         alt={post.title}
-                        sx={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          display: 'block',
-                          transition: 'transform 0.4s ease',
-                        }}
+                        fill
+                        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
+                        style={{ objectFit: 'cover' }}
                       />
                     ) : (
                       <Box
@@ -131,7 +127,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                           })
                         : ''}
                     </Typography>
-                    <Typography variant="h6" sx={{ fontWeight: 700, mb: 1.5, lineHeight: 1.3 }}>
+                    <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: 1.5, lineHeight: 1.3 }}>
                       {post.title}
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>

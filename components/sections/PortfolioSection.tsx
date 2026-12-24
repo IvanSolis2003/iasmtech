@@ -1,3 +1,7 @@
+'use client'
+
+import Image from 'next/image'
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -10,6 +14,7 @@ import Chip from '@mui/material/Chip'
 import Button from '@mui/material/Button'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import GitHubIcon from '@mui/icons-material/GitHub'
+import { acento } from '@/lib/acentos'
 import { type Project } from '@/types'
 
 interface PortfolioSectionProps {
@@ -17,6 +22,8 @@ interface PortfolioSectionProps {
 }
 
 export default function PortfolioSection({ projects }: PortfolioSectionProps) {
+  const colorCredenciales = acento('#69F0AE', useTheme().palette.mode)
+
   if (projects.length === 0) {
     return (
       <Box
@@ -87,18 +94,17 @@ export default function PortfolioSection({ projects }: PortfolioSectionProps) {
                 <Box sx={{ position: 'relative', overflow: 'hidden' }}>
                   {project.imageUrl ? (
                     <Box
-                      component="img"
-                      src={project.imageUrl}
-                      alt={project.title}
                       className="project-img"
-                      sx={{
-                        width: '100%',
-                        height: 210,
-                        objectFit: 'cover',
-                        display: 'block',
-                        transition: 'transform 0.4s ease',
-                      }}
-                    />
+                      sx={{ position: 'relative', height: 210, transition: 'transform 0.4s ease' }}
+                    >
+                      <Image
+                        src={project.imageUrl}
+                        alt={project.title}
+                        fill
+                        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
+                        style={{ objectFit: 'cover' }}
+                      />
+                    </Box>
                   ) : (
                     <Box sx={{
                       height: 210,
@@ -158,7 +164,7 @@ export default function PortfolioSection({ projects }: PortfolioSectionProps) {
                     }}
                     variant="outlined"
                   />
-                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
+                  <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: 1 }}>
                     {project.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.7 }}>
@@ -191,14 +197,14 @@ export default function PortfolioSection({ projects }: PortfolioSectionProps) {
                     >
                       <Typography
                         variant="caption"
-                        sx={{ display: 'block', fontWeight: 700, color: '#69F0AE', mb: 0.75, letterSpacing: 0.5 }}
+                        sx={{ display: 'block', fontWeight: 700, color: colorCredenciales, mb: 0.75, letterSpacing: 0.5 }}
                       >
                         🔑 CREDENCIALES DE PRUEBA
                       </Typography>
                       {project.testUser && (
                         <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary' }}>
                           Usuario:{' '}
-                          <Box component="code" sx={{ color: '#69F0AE', fontFamily: 'monospace' }}>
+                          <Box component="code" sx={{ color: colorCredenciales, fontFamily: 'monospace' }}>
                             {project.testUser}
                           </Box>
                         </Typography>
@@ -206,7 +212,7 @@ export default function PortfolioSection({ projects }: PortfolioSectionProps) {
                       {project.testPassword && (
                         <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary' }}>
                           Clave:{' '}
-                          <Box component="code" sx={{ color: '#69F0AE', fontFamily: 'monospace' }}>
+                          <Box component="code" sx={{ color: colorCredenciales, fontFamily: 'monospace' }}>
                             {project.testPassword}
                           </Box>
                         </Typography>
@@ -214,7 +220,7 @@ export default function PortfolioSection({ projects }: PortfolioSectionProps) {
                       {project.testRole && (
                         <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary' }}>
                           Rol:{' '}
-                          <Box component="span" sx={{ color: '#69F0AE', fontWeight: 600 }}>
+                          <Box component="span" sx={{ color: colorCredenciales, fontWeight: 600 }}>
                             {project.testRole}
                           </Box>
                         </Typography>

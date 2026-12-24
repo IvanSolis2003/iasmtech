@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter'
 import { Analytics } from '@vercel/analytics/next'
+import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import { ColorModeProvider } from '@/lib/ColorModeContext'
 import './globals.css'
+
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
 
 const BASE_URL = 'https://iasmtech.com'
 
@@ -58,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={inter.variable}>
       <body>
         <AppRouterCacheProvider>
           <ColorModeProvider>

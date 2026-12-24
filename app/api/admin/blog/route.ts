@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidarBlog } from '@/lib/revalidar'
 
 interface BlogBody {
   title: string
@@ -34,6 +35,7 @@ export async function POST(req: NextRequest) {
       },
     })
 
+    revalidarBlog()
     return NextResponse.json(post, { status: 201 })
   } catch {
     return NextResponse.json({ error: 'Error al crear post' }, { status: 500 })

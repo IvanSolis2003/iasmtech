@@ -1,3 +1,6 @@
+'use client'
+
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -7,6 +10,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import Image from 'next/image'
 import AnimatedBackground from '@/components/ui/AnimatedBackground'
+import { acento } from '@/lib/acentos'
 
 type Capability = {
   overline: string
@@ -64,6 +68,7 @@ const capabilities: Capability[] = [
 ]
 
 export default function CapabilitiesSection() {
+  const modo = useTheme().palette.mode
   return (
     <Box
       component="section"
@@ -102,6 +107,7 @@ export default function CapabilitiesSection() {
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 8, md: 12 } }}>
           {capabilities.map((cap, index) => {
             const reversed = index % 2 === 1
+            const color = acento(cap.color, modo)
             return (
               <Grid
                 key={cap.title}
@@ -114,7 +120,7 @@ export default function CapabilitiesSection() {
                 <Grid size={{ xs: 12, md: 6 }}>
                   <Typography
                     variant="overline"
-                    sx={{ color: cap.color, fontWeight: 700, letterSpacing: 3 }}
+                    sx={{ color, fontWeight: 700, letterSpacing: 3 }}
                   >
                     {cap.overline}
                   </Typography>
@@ -128,7 +134,7 @@ export default function CapabilitiesSection() {
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mb: 4 }}>
                     {cap.bullets.map((bullet) => (
                       <Box key={bullet} sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                        <CheckCircleIcon sx={{ fontSize: 20, color: cap.color }} />
+                        <CheckCircleIcon sx={{ fontSize: 20, color }} />
                         <Typography variant="body2" color="text.secondary">
                           {bullet}
                         </Typography>
@@ -141,12 +147,12 @@ export default function CapabilitiesSection() {
                     href="#contacto"
                     endIcon={<ArrowForwardIcon />}
                     sx={{
-                      borderColor: `${cap.color}80`,
-                      color: cap.color,
+                      borderColor: `${color}80`,
+                      color,
                       '&:hover': {
-                        borderColor: cap.color,
-                        backgroundColor: `${cap.color}12`,
-                        boxShadow: `0 0 16px ${cap.color}40`,
+                        borderColor: color,
+                        backgroundColor: `${color}12`,
+                        boxShadow: `0 0 16px ${color}40`,
                       },
                     }}
                   >

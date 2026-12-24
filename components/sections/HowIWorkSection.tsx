@@ -1,8 +1,12 @@
+'use client'
+
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import Grid from '@mui/material/Grid'
 import AnimatedBackground from '@/components/ui/AnimatedBackground'
+import { acento } from '@/lib/acentos'
 
 const steps = [
   {
@@ -36,6 +40,7 @@ const steps = [
 ]
 
 export default function HowIWorkSection() {
+  const modo = useTheme().palette.mode
   return (
     <Box
       component="section"
@@ -68,7 +73,7 @@ export default function HowIWorkSection() {
         </Box>
 
         <Grid container spacing={4}>
-          {steps.map((step, index) => (
+          {steps.map((paso) => ({ ...paso, color: acento(paso.color, modo) })).map((step, index) => (
             <Grid key={step.number} size={{ xs: 12, sm: 6, md: 3 }}>
               <Box
                 sx={{
@@ -120,7 +125,7 @@ export default function HowIWorkSection() {
                   </Typography>
                 </Box>
 
-                <Typography variant="h6" sx={{ fontWeight: 700, mb: 1.5 }}>
+                <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: 1.5 }}>
                   {step.title}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>

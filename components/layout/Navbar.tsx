@@ -95,6 +95,7 @@ export default function Navbar() {
           <IconButton
             sx={{ display: { md: 'none' }, color: 'text.primary' }}
             onClick={() => setMobileOpen(true)}
+            aria-label="Abrir menú"
           >
             <MenuIcon />
           </IconButton>
@@ -114,7 +115,7 @@ export default function Navbar() {
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', p: 2 }}>
-          <IconButton onClick={() => setMobileOpen(false)} sx={{ color: 'text.primary' }}>
+          <IconButton onClick={() => setMobileOpen(false)} aria-label="Cerrar menú" sx={{ color: 'text.primary' }}>
             <CloseIcon />
           </IconButton>
         </Box>

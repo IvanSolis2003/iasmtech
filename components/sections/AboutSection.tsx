@@ -65,8 +65,8 @@ export default function AboutSection() {
                   src="/assets/perfil.jpg"
                   alt="Iván Solís — Full Stack Developer"
                   fill
+                  sizes="(max-width: 900px) 260px, 340px"
                   style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                  priority
                 />
               </Box>
               <Box

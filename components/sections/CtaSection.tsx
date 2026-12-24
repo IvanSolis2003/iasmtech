@@ -1,3 +1,6 @@
+'use client'
+
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -5,8 +8,11 @@ import Button from '@mui/material/Button'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import AnimatedBackground from '@/components/ui/AnimatedBackground'
+import { acento, degradadoTexto } from '@/lib/acentos'
 
 export default function CtaSection() {
+  const modo = useTheme().palette.mode
+  const colorWhatsApp = acento('#25D366', modo)
   return (
     <Box
       component="section"
@@ -63,7 +69,7 @@ export default function CtaSection() {
             mt: 1,
             mb: 2,
             fontSize: { xs: '2rem', md: '2.8rem' },
-            background: 'linear-gradient(135deg, #F0F0F0 0%, #75A7FF 100%)',
+            background: degradadoTexto(modo),
             backgroundClip: 'text',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
@@ -112,9 +118,9 @@ export default function CtaSection() {
               py: 1.5,
               fontSize: '1rem',
               borderColor: 'rgba(37, 211, 102, 0.5)',
-              color: '#25D366',
+              color: colorWhatsApp,
               '&:hover': {
-                borderColor: '#25D366',
+                borderColor: colorWhatsApp,
                 backgroundColor: 'rgba(37, 211, 102, 0.08)',
                 transform: 'translateY(-2px)',
               },

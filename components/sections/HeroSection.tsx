@@ -10,9 +10,11 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import { WebsiteMockup, DashboardMockup } from '@/components/ui/Mockups'
+import { acento } from '@/lib/acentos'
 
 export default function HeroSection() {
-  const isDark = useTheme().palette.mode === 'dark'
+  const modo = useTheme().palette.mode
+  const isDark = modo === 'dark'
   return (
     <Box
       component="section"
@@ -184,7 +186,7 @@ export default function HeroSection() {
             sx={{
               mb: 5,
               borderColor: 'rgba(76, 175, 80, 0.5)',
-              color: '#4caf50',
+              color: acento('#4caf50', modo),
               backgroundColor: 'rgba(76, 175, 80, 0.08)',
               fontWeight: 600,
               px: 1,
@@ -209,7 +211,9 @@ export default function HeroSection() {
               sx={{
                 position: 'relative',
                 display: 'inline-block',
-                background: 'linear-gradient(90deg, #2979FF 0%, #00E5FF 100%)',
+                background: isDark
+                  ? 'linear-gradient(90deg, #2979FF 0%, #00E5FF 100%)'
+                  : 'linear-gradient(90deg, #1557CC 0%, #00687A 100%)',
                 backgroundClip: 'text',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -238,6 +242,7 @@ export default function HeroSection() {
           {/* Subtítulo */}
           <Typography
             variant="h5"
+            component="p"
             sx={{
               mb: 6,
               fontWeight: 400,
@@ -265,7 +270,7 @@ export default function HeroSection() {
                 py: 1.8,
                 fontSize: '1rem',
                 fontWeight: 700,
-                background: 'linear-gradient(90deg, #2979FF 0%, #0046CB 100%)',
+                background: 'linear-gradient(90deg, #1F6BEB 0%, #0046CB 100%)',
                 '&:hover': {
                   opacity: 0.9,
                   transform: 'translateY(-3px)',
@@ -325,7 +330,7 @@ export default function HeroSection() {
               >
                 <Box
                   component="img"
-                  src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${tech.icon}.svg`}
+                  src={`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/${tech.icon}.svg`}
                   alt={tech.name}
                   width={24}
                   height={24}
