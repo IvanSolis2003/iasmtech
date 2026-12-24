@@ -104,7 +104,7 @@ export default function Image() {
             fontSize: 18,
           }}
         >
-          iasmtech.cl · Iván Solís · Full Stack Developer
+          iasmtech.com · Iván Solís · Full Stack Developer
         </div>
       </div>
     ),

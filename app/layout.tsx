@@ -5,7 +5,7 @@ import Script from 'next/script'
 import { ColorModeProvider } from '@/lib/ColorModeContext'
 import './globals.css'
 
-const BASE_URL = 'https://iasmtech.cl'
+const BASE_URL = 'https://iasmtech.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true },
   },
   alternates: {
-    canonical: BASE_URL,
+    canonical: './',
   },
 }
 
