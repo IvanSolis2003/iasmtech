@@ -2,7 +2,7 @@ import Script from 'next/script'
 import { prisma } from '@/lib/prisma'
 import Navbar from '@/components/layout/Navbar'
 
-const BASE_URL = 'https://iasmtech.cl'
+const BASE_URL = 'https://iasmtech.com'
 
 const jsonLdPerson = {
   '@context': 'https://schema.org',

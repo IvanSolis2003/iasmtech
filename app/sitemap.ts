@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://iasmtech.cl'
+  const baseUrl = 'https://iasmtech.com'
 
   const posts = await prisma.blogPost.findMany({
     where: { published: true },

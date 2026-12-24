@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin/', '/api/'],
       },
     ],
-    sitemap: 'https://iasmtech.cl/sitemap.xml',
+    sitemap: 'https://iasmtech.com/sitemap.xml',
   }
 }
