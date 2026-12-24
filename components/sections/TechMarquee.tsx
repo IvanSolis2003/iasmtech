@@ -103,7 +103,7 @@ export default function TechMarquee() {
             >
               <Box
                 component="img"
-                src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${tech.icon}.svg`}
+                src={`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/${tech.icon}.svg`}
                 alt={tech.name}
                 width={28}
                 height={28}

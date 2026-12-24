@@ -1,3 +1,6 @@
+'use client'
+
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -11,6 +14,7 @@ import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid'
 import SettingsIcon from '@mui/icons-material/Settings'
 import SmartToyIcon from '@mui/icons-material/SmartToy'
 import BuildIcon from '@mui/icons-material/Build'
+import { acento } from '@/lib/acentos'
 
 const services = [
   {
@@ -64,6 +68,7 @@ const services = [
 ]
 
 export default function ServicesSection() {
+  const modo = useTheme().palette.mode
   return (
     <Box
       component="section"
@@ -103,7 +108,7 @@ export default function ServicesSection() {
         </Box>
 
         <Grid container spacing={3}>
-          {services.map((service) => (
+          {services.map((servicio) => ({ ...servicio, color: acento(servicio.color, modo) })).map((service) => (
             <Grid key={service.title} size={{ xs: 12, sm: 6, md: 4 }}>
               <Box
                 sx={{
@@ -174,7 +179,7 @@ export default function ServicesSection() {
                     </Box>
                   </Box>
 
-                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 1.5, lineHeight: 1.3 }}>
+                  <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: 1.5, lineHeight: 1.3 }}>
                     {service.title}
                   </Typography>
 

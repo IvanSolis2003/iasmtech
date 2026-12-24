@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidarProyectos } from '@/lib/revalidar'
 import { type Category } from '@/types'
 
 interface ProjectBody {
@@ -31,6 +32,7 @@ export async function POST(req: NextRequest) {
     }
 
     const project = await prisma.project.create({ data: body })
+    revalidarProyectos()
     return NextResponse.json(project, { status: 201 })
   } catch {
     return NextResponse.json({ error: 'Error al crear proyecto' }, { status: 500 })

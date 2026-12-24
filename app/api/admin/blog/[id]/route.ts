@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidarBlog } from '@/lib/revalidar'
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth()
@@ -20,6 +21,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       data: { ...body, publishedAt },
     })
 
+    revalidarBlog()
     return NextResponse.json(post)
   } catch {
     return NextResponse.json({ error: 'Error al actualizar post' }, { status: 500 })
@@ -33,6 +35,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   try {
     const { id } = await params
     await prisma.blogPost.delete({ where: { id } })
+    revalidarBlog()
     return NextResponse.json({ success: true })
   } catch {
     return NextResponse.json({ error: 'Error al eliminar post' }, { status: 500 })

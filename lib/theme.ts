@@ -7,7 +7,7 @@ export function buildTheme(mode: PaletteMode) {
     palette: {
       mode,
       primary: {
-        main: '#2979FF',
+        main: mode === 'dark' ? '#2979FF' : '#1557CC',
         light: '#75A7FF',
         dark: '#0046CB',
       },
@@ -24,7 +24,7 @@ export function buildTheme(mode: PaletteMode) {
       },
     },
     typography: {
-      fontFamily: '"Inter", "Roboto", sans-serif',
+      fontFamily: 'var(--font-inter), "Roboto", sans-serif',
       h1: { fontWeight: 800, fontSize: '3.5rem', letterSpacing: '-0.03em' },
       h2: { fontWeight: 700, fontSize: '2.5rem', letterSpacing: '-0.02em' },
       h3: { fontWeight: 600, letterSpacing: '-0.01em' },
@@ -39,6 +39,9 @@ export function buildTheme(mode: PaletteMode) {
             textTransform: 'none',
             fontWeight: 600,
             borderRadius: 50,
+          },
+          containedPrimary: {
+            backgroundColor: mode === 'dark' ? '#1F6BEB' : '#1557CC',
           },
         },
       },

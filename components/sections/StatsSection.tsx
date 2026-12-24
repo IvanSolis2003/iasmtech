@@ -1,8 +1,12 @@
+'use client'
+
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import Grid from '@mui/material/Grid'
 import Divider from '@mui/material/Divider'
+import { degradadoTexto } from '@/lib/acentos'
 
 const stats = [
   { value: '+10', label: 'Proyectos entregados' },
@@ -12,6 +16,7 @@ const stats = [
 ]
 
 export default function StatsSection() {
+  const modo = useTheme().palette.mode
   return (
     <Box
       sx={{
@@ -45,10 +50,11 @@ export default function StatsSection() {
               <Box sx={{ textAlign: 'center', py: { xs: 2, md: 0 } }}>
                 <Typography
                   variant="h3"
+                  component="p"
                   sx={{
                     fontWeight: 800,
                     fontSize: { xs: '2rem', md: '2.8rem' },
-                    background: 'linear-gradient(135deg, #F0F0F0 0%, #75A7FF 100%)',
+                    background: degradadoTexto(modo),
                     backgroundClip: 'text',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',

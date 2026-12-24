@@ -18,16 +18,17 @@ import EmailIcon from '@mui/icons-material/Email'
 import LocationOnIcon from '@mui/icons-material/LocationOn'
 import SendIcon from '@mui/icons-material/Send'
 import AnimatedBackground from '@/components/ui/AnimatedBackground'
+import { type ServiceType } from '@/types'
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error'
 
-const serviceOptions = [
-  { value: 'Sitio Web', label: 'Sitio Web' },
-  { value: 'Tienda Online', label: 'Tienda Online' },
-  { value: 'App Móvil', label: 'App Móvil' },
-  { value: 'Sistema a Medida', label: 'Sistema a Medida' },
-  { value: 'Automatización', label: 'Automatización' },
-  { value: 'Otro', label: 'Otro' },
+const serviceOptions: { value: ServiceType; label: string }[] = [
+  { value: 'SITIO_WEB', label: 'Sitio Web' },
+  { value: 'ECOMMERCE', label: 'Tienda Online' },
+  { value: 'APP_MOVIL', label: 'App Móvil' },
+  { value: 'SISTEMA_MEDIDA', label: 'Sistema a Medida' },
+  { value: 'AUTOMATIZACION', label: 'Automatización' },
+  { value: 'OTRO', label: 'Otro' },
 ]
 
 const contactInfo = [
@@ -63,28 +64,70 @@ const contactInfo = [
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? ''
 
-const initialForm = { name: '', email: '', phone: '', service: 'Sitio Web', message: '' }
+const ERROR_GENERICO = 'Error al enviar el mensaje. Inténtalo de nuevo.'
+
+interface ContactForm {
+  name: string
+  email: string
+  phone: string
+  serviceType: ServiceType
+  message: string
+  sitioWeb: string
+}
+
+const initialForm: ContactForm = {
+  name: '',
+  email: '',
+  phone: '',
+  serviceType: 'SITIO_WEB',
+  message: '',
+  sitioWeb: '',
+}
+
+async function avisarPorFormspree({ name, email, phone, serviceType, message }: ContactForm): Promise<boolean> {
+  try {
+    const service = serviceOptions.find((opt) => opt.value === serviceType)?.label
+    const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name, email, phone, service, message }),
+    })
+    return res.ok
+  } catch {
+    return false
+  }
+}
 
 export default function ContactSection() {
   const [form, setForm] = useState(initialForm)
   const [status, setStatus] = useState<FormStatus>('idle')
+  const [error, setError] = useState(ERROR_GENERICO)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('loading')
 
     try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       })
 
-      if (!res.ok) throw new Error()
+      if (res.status === 400 || res.status === 429) {
+        const data: { error?: string } = await res.json()
+        setError(data.error ?? ERROR_GENERICO)
+        setStatus('error')
+        return
+      }
+
+      const avisado = form.sitioWeb ? true : await avisarPorFormspree(form)
+      if (!res.ok && !avisado) throw new Error()
 
       setStatus('success')
       setForm(initialForm)
     } catch {
+      setError(ERROR_GENERICO)
       setStatus('error')
     }
   }
@@ -185,9 +228,20 @@ export default function ContactSection() {
               )}
               {status === 'error' && (
                 <Alert severity="error" sx={{ mb: 3 }}>
-                  Error al enviar el mensaje. Inténtalo de nuevo.
+                  {error}
                 </Alert>
               )}
+
+              <Box
+                component="input"
+                name="sitioWeb"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.sitioWeb}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, sitioWeb: e.target.value })}
+                sx={{ position: 'absolute', left: -9999 }}
+              />
 
               <Grid container spacing={2}>
                 <Grid size={{ xs: 12, sm: 6 }}>
@@ -207,9 +261,9 @@ export default function ContactSection() {
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <FormControl fullWidth required>
-                    <InputLabel>Tipo de servicio</InputLabel>
-                    <Select value={form.service} label="Tipo de servicio"
-                      onChange={(e) => setForm({ ...form, service: e.target.value })}
+                    <InputLabel id="tipo-servicio">Tipo de servicio</InputLabel>
+                    <Select labelId="tipo-servicio" value={form.serviceType} label="Tipo de servicio"
+                      onChange={(e) => setForm({ ...form, serviceType: e.target.value as ServiceType })}
                       disabled={status === 'loading'}>
                       {serviceOptions.map((opt) => (
                         <MenuItem key={opt.value} value={opt.value}>{opt.label}</MenuItem>

@@ -1,12 +1,13 @@
-import Script from 'next/script'
 import { prisma } from '@/lib/prisma'
 import Navbar from '@/components/layout/Navbar'
+import JsonLd from '@/components/ui/JsonLd'
 
 const BASE_URL = 'https://iasmtech.com'
 
 const jsonLdPerson = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${BASE_URL}/#ivan`,
   name: 'Iván Solís Manqueo',
   jobTitle: 'Full Stack Developer',
   url: BASE_URL,
@@ -33,7 +34,21 @@ const jsonLdWebSite = {
   name: 'iasmtech',
   url: BASE_URL,
   description: 'Desarrollo web, apps móviles y automatización para PYMES y emprendedores en Talca, Chile.',
-  author: { '@id': BASE_URL },
+  author: { '@id': `${BASE_URL}/#ivan` },
+}
+const jsonLdNegocio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${BASE_URL}/#negocio`,
+  name: 'iasmtech',
+  url: BASE_URL,
+  logo: `${BASE_URL}/assets/logo-iasmtech.png`,
+  image: `${BASE_URL}/assets/logo-iasmtech.png`,
+  telephone: '+56953074204',
+  email: 'contacto@iasmtech.com',
+  address: jsonLdPerson.address,
+  areaServed: { '@type': 'Country', name: 'Chile' },
+  founder: { '@id': `${BASE_URL}/#ivan` },
 }
 import Footer from '@/components/layout/Footer'
 import HeroSection from '@/components/sections/HeroSection'
@@ -77,16 +92,9 @@ export default async function Home() {
 
   return (
     <>
-      <Script
-        id="json-ld-person"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPerson) }}
-      />
-      <Script
-        id="json-ld-website"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
-      />
+      <JsonLd datos={jsonLdPerson} />
+      <JsonLd datos={jsonLdWebSite} />
+      <JsonLd datos={jsonLdNegocio} />
       <TechBackground />
       <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>

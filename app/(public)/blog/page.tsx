@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -11,7 +12,7 @@ import Footer from '@/components/layout/Footer'
 import { prisma } from '@/lib/prisma'
 
 export const metadata: Metadata = {
-  title: 'Blog — iasmtech',
+  title: 'Blog',
   description: 'Artículos sobre desarrollo web, apps móviles y automatización para PYMES.',
 }
 
@@ -38,7 +39,7 @@ export default async function BlogPage() {
             <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 700, letterSpacing: 3 }}>
               Blog
             </Typography>
-            <Typography variant="h2" sx={{ mt: 1, mb: 2 }}>
+            <Typography variant="h2" component="h1" sx={{ mt: 1, mb: 2 }}>
               Todos los artículos
             </Typography>
             <Typography variant="body1" color="text.secondary">
@@ -82,17 +83,12 @@ export default async function BlogPage() {
                   >
                     <Box sx={{ position: 'relative', overflow: 'hidden', height: 200 }}>
                       {post.imageUrl ? (
-                        <Box
-                          component="img"
+                        <Image
                           src={post.imageUrl}
                           alt={post.title}
-                          sx={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            display: 'block',
-                            transition: 'transform 0.4s ease',
-                          }}
+                          fill
+                          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
+                          style={{ objectFit: 'cover' }}
                         />
                       ) : (
                         <Box
@@ -118,7 +114,7 @@ export default async function BlogPage() {
                             })
                           : ''}
                       </Typography>
-                      <Typography variant="h6" sx={{ fontWeight: 700, mb: 1.5, lineHeight: 1.3 }}>
+                      <Typography variant="h6" component="h2" sx={{ fontWeight: 700, mb: 1.5, lineHeight: 1.3 }}>
                         {post.title}
                       </Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
