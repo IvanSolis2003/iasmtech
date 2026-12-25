@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getResend } from '@/lib/resend'
+import { LIMITES as LIMITES_DE_INTENTOS, anotarIntento, ipDelCliente } from '@/lib/limites'
 import { type ServiceType } from '@/types'
 
 interface ContactBody {
@@ -78,7 +79,10 @@ export async function POST(req: NextRequest) {
     ) {
       return NextResponse.json({ success: false, error: 'Uno de los campos supera el largo permitido' }, { status: 400 })
     }
-    if (await superaLimite(email.trim().toLowerCase())) {
+    if (
+      (await superaLimite(email.trim().toLowerCase())) ||
+      !(await anotarIntento(`contacto:ip:${ipDelCliente(req.headers)}`, LIMITES_DE_INTENTOS.contactoPorIp))
+    ) {
       return NextResponse.json({ success: false, error: 'Demasiados mensajes. Inténtalo más tarde' }, { status: 429 })
     }
 

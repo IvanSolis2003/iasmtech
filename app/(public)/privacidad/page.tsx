@@ -17,7 +17,7 @@ El responsable de tus datos es Iván Solís Manqueo, desde Talca, Chile. Para cu
 
 ## Qué datos recojo
 
-**Cuando me escribes por el formulario:** tu nombre, correo, teléfono (si lo indicas), el tipo de servicio y tu mensaje.
+**Cuando me escribes por el formulario:** tu nombre, correo, teléfono (si lo indicas), el tipo de servicio y tu mensaje. También tu dirección IP, solo para limitar los envíos.
 
 **Cuando me escribes por WhatsApp o correo:** tu número o dirección y lo que me cuentes. WhatsApp aplica además su propia política.
 
@@ -49,6 +49,8 @@ Estos proveedores pueden guardar información fuera de Chile.
 
 Conservo los mensajes mientras sirvan para responderte y dar seguimiento a tu consulta o proyecto. Puedes pedirme que los elimine antes.
 
+La dirección IP del formulario deja de usarse después de una hora y se borra con el siguiente envío o inicio de sesión en el sitio.
+
 ## Tus derechos
 
 La Ley 19.628, modificada por la Ley 21.719, te permite pedir acceso a tus datos, corregirlos, eliminarlos, oponerte a su uso, bloquearlos temporalmente o recibir una copia para llevarlos a otro servicio. Escribe a **contacto@iasmtech.com** e indica qué necesitas; puedo pedirte que confirmes tu identidad.
@@ -69,7 +71,7 @@ export default function PrivacidadPage() {
             Política de privacidad
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
-            Actualizada el 24 de diciembre de 2026
+            Actualizada el 25 de diciembre de 2026
           </Typography>
           <MarkdownContent content={contenido} />
         </Container>
