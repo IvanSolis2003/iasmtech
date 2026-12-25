@@ -7,9 +7,8 @@ import IconButton from '@mui/material/IconButton'
 import Typography from '@mui/material/Typography'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import CloseIcon from '@mui/icons-material/Close'
+import { ENLACE_WHATSAPP } from '@/lib/whatsapp'
 
-const WA_NUMBER = '56953074204'
-const WA_MESSAGE = encodeURIComponent('Hola Iván, me interesa cotizar un proyecto contigo.')
 const STORAGE_KEY = 'wa_bubble_dismissed'
 
 export default function WhatsAppFab() {
@@ -19,11 +18,13 @@ export default function WhatsAppFab() {
     const dismissed = localStorage.getItem(STORAGE_KEY)
     if (dismissed) return
 
-    const timer = setTimeout(() => {
-      setBubbleVisible(true)
-    }, 2000)
+    const aparecer = setTimeout(() => setBubbleVisible(true), 2000)
+    const ocultar = setTimeout(() => setBubbleVisible(false), 10000)
 
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(aparecer)
+      clearTimeout(ocultar)
+    }
   }, [])
 
   const handleDismiss = () => {
@@ -35,8 +36,8 @@ export default function WhatsAppFab() {
     <Box
       sx={{
         position: 'fixed',
-        bottom: 32,
-        right: 32,
+        bottom: { xs: 16, md: 32 },
+        right: { xs: 16, md: 32 },
         zIndex: 1300,
         display: 'flex',
         alignItems: 'center',
@@ -46,7 +47,7 @@ export default function WhatsAppFab() {
       <Box
         sx={{
           position: 'relative',
-          display: 'flex',
+          display: { xs: 'none', md: 'flex' },
           alignItems: 'center',
           opacity: bubbleVisible ? 1 : 0,
           transform: bubbleVisible ? 'scale(1) translateY(0)' : 'scale(0.85) translateY(6px)',
@@ -107,7 +108,7 @@ export default function WhatsAppFab() {
 
       <Fab
         component="a"
-        href={`https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`}
+        href={ENLACE_WHATSAPP}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"

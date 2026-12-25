@@ -8,4 +8,5 @@ export function revalidarBlog() {
 
 export function revalidarProyectos() {
   revalidatePath('/')
+  revalidatePath('/proyectos')
 }

@@ -55,7 +55,6 @@ import HeroSection from '@/components/sections/HeroSection'
 import StatsSection from '@/components/sections/StatsSection'
 import ServicesSection from '@/components/sections/ServicesSection'
 import TechMarquee from '@/components/sections/TechMarquee'
-import CapabilitiesSection from '@/components/sections/CapabilitiesSection'
 import HowIWorkSection from '@/components/sections/HowIWorkSection'
 import PortfolioSection from '@/components/sections/PortfolioSection'
 import AboutSection from '@/components/sections/AboutSection'
@@ -99,14 +98,14 @@ export default async function Home() {
       <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>
         <HeroSection />
-        <StatsSection />
+        <StatsSection
+          proyectos={projects.filter((project) => project.projectUrl).length}
+          conAcceso={projects.filter((project) => project.testPassword).length}
+        />
         <ScrollReveal delay={0}>
           <ServicesSection />
         </ScrollReveal>
         <TechMarquee />
-        <ScrollReveal delay={0}>
-          <CapabilitiesSection />
-        </ScrollReveal>
         <ScrollReveal delay={0}>
           <PortfolioSection projects={projects} />
         </ScrollReveal>
