@@ -14,7 +14,7 @@ La mayoría de las PYMEs de la región no tienen presencia digital o dependen de
 
 - **Landing de ventas** — hero, servicios con una página propia cada uno, proyectos destacados, sección "sobre mí" y formulario de contacto.
 - **Blog** con contenido enriquecido: el contenido se escribe en Markdown (encabezados, listas, negritas, tablas, código, citas) y se renderiza a HTML en el servidor con un parser propio, sin dependencias externas.
-- **Formulario de contacto** que guarda el mensaje en la base de datos y envía notificación por email (Resend).
+- **Formulario de contacto** que guarda el mensaje en la base de datos y envía notificación por email (Resend). Acepta 5 envíos por hora desde la misma IP (`lib/limites.ts`).
 - **Panel de administración** (`/admin`, protegido con NextAuth) para gestionar:
   - Proyectos del portafolio (CRUD + imagen vía Cloudinary).
   - Mensajes de contacto recibidos (cambio de estado: nuevo → leído → respondido → archivado).
@@ -58,7 +58,7 @@ prisma/                  # schema.prisma + seed
 
 ## Modelo de datos
 
-`User`, `Project` (categoría, stack, destacado), `Contact` (estado del mensaje), `BlogPost` (slug, contenido Markdown, publicado), `Intento` (límite de intentos del login). Ver [prisma/schema.prisma](prisma/schema.prisma).
+`User`, `Project` (categoría, stack, destacado), `Contact` (estado del mensaje), `BlogPost` (slug, contenido Markdown, publicado), `Intento` (límite de intentos del login y de envíos del formulario). Ver [prisma/schema.prisma](prisma/schema.prisma).
 
 ## Puesta en marcha
 
