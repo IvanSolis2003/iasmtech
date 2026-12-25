@@ -25,7 +25,8 @@ export default function MessageStatusUpdater({ id, currentStatus }: { id: string
 
   return (
     <FormControl size="small">
-      <Select value={status} onChange={(e) => handleChange(e.target.value as ContactStatus)} sx={{ fontSize: '0.875rem' }}>
+      <Select value={status} onChange={(e) => handleChange(e.target.value as ContactStatus)}
+        inputProps={{ 'aria-label': 'Estado del mensaje' }} sx={{ fontSize: '0.875rem' }}>
         {STATUS_OPTIONS.map((s) => <MenuItem key={s} value={s}>{s}</MenuItem>)}
       </Select>
     </FormControl>

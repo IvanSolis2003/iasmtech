@@ -71,10 +71,10 @@ export default async function ProjectsPage() {
                   <Typography variant="body2">{project.order}</Typography>
                 </TableCell>
                 <TableCell align="right">
-                  <IconButton href={`/admin/projects/${project.id}`} size="small" sx={{ color: 'text.secondary', mr: 0.5 }}>
+                  <IconButton href={`/admin/projects/${project.id}`} aria-label={`Editar ${project.title}`} size="small" sx={{ color: 'text.secondary', mr: 0.5 }}>
                     <EditIcon fontSize="small" />
                   </IconButton>
-                  <DeleteProjectButton id={project.id} />
+                  <DeleteProjectButton id={project.id} title={project.title} />
                 </TableCell>
               </TableRow>
             ))}
