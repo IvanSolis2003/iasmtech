@@ -20,7 +20,7 @@
 
 | Capa | Tecnología | Versión |
 |---|---|---|
-| Framework | Next.js App Router | 14.x |
+| Framework | Next.js App Router | 16.x |
 | Lenguaje | TypeScript | strict mode |
 | UI | Material UI (MUI) | v6 |
 | Base de datos | PostgreSQL (Neon serverless) | latest |

@@ -9,5 +9,5 @@ export function revalidarBlog() {
 export function revalidarProyectos() {
   revalidatePath('/')
   revalidatePath('/proyectos')
-  revalidatePath('/servicios/[slug]', 'page')
+  revalidatePath('/(public)/servicios/[slug]', 'page')
 }
