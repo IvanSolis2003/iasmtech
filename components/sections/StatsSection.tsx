@@ -8,15 +8,19 @@ import Grid from '@mui/material/Grid'
 import Divider from '@mui/material/Divider'
 import { degradadoTexto } from '@/lib/acentos'
 
-const stats = [
-  { value: '+10', label: 'Proyectos entregados' },
-  { value: '+5', label: 'Clientes satisfechos' },
-  { value: '2+', label: 'Años de experiencia' },
-  { value: '100%', label: 'Proyectos en plazo' },
-]
+interface StatsSectionProps {
+  proyectos: number
+  conAcceso: number
+}
 
-export default function StatsSection() {
+export default function StatsSection({ proyectos, conAcceso }: StatsSectionProps) {
   const modo = useTheme().palette.mode
+  const stats = [
+    { value: String(proyectos), label: 'Proyectos en línea' },
+    { value: String(conAcceso), label: 'Con acceso de prueba' },
+    { value: '2+', label: 'Años de experiencia' },
+    { value: '24 h', label: 'Máximo para responderte' },
+  ]
   return (
     <Box
       sx={{

@@ -5,12 +5,14 @@ import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
+import Grid from '@mui/material/Grid'
 import Chip from '@mui/material/Chip'
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
-import { WebsiteMockup, DashboardMockup } from '@/components/ui/Mockups'
+import WhatsAppIcon from '@mui/icons-material/WhatsApp'
+import MarcoNavegador from '@/components/ui/MarcoNavegador'
 import { acento } from '@/lib/acentos'
+import { ENLACE_WHATSAPP } from '@/lib/whatsapp'
 
 export default function HeroSection() {
   const modo = useTheme().palette.mode
@@ -20,7 +22,7 @@ export default function HeroSection() {
       component="section"
       id="inicio"
       sx={{
-        minHeight: '100vh',
+        minHeight: { xs: 'auto', md: 'calc(100vh - 72px)' },
         display: 'flex',
         alignItems: 'center',
         position: 'relative',
@@ -133,245 +135,97 @@ export default function HeroSection() {
         pointerEvents: 'none',
       }} />
 
-      {/* Mockup decorativo — navegador (superior izquierdo) */}
-      <Box sx={{
-        display: { xs: 'none', lg: 'block' },
-        position: 'absolute',
-        top: '14%',
-        left: '-4%',
-        width: 340,
-        opacity: 0.4,
-        transform: 'rotate(-8deg)',
-        filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.4))',
-        pointerEvents: 'none',
-        zIndex: 0,
-      }}>
-        <WebsiteMockup color="#2979FF" />
-      </Box>
-
-      {/* Mockup decorativo — dashboard (inferior derecho) */}
-      <Box sx={{
-        display: { xs: 'none', lg: 'block' },
-        position: 'absolute',
-        bottom: '10%',
-        right: '-4%',
-        width: 340,
-        opacity: 0.4,
-        transform: 'rotate(8deg)',
-        filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.4))',
-        pointerEvents: 'none',
-        zIndex: 0,
-      }}>
-        <DashboardMockup color="#00E5FF" />
-      </Box>
-
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-        <Box sx={{ maxWidth: 860, mx: 'auto', textAlign: 'center' }}>
-
-          {/* Badge */}
-          <Chip
-            icon={
-              <FiberManualRecordIcon sx={{
-                fontSize: '10px !important',
-                color: '#4caf50 !important',
-                animation: 'pulse 2s infinite',
-                '@keyframes pulse': {
-                  '0%, 100%': { opacity: 1 },
-                  '50%': { opacity: 0.3 },
-                },
-              }} />
-            }
-            label="Disponible para proyectos"
-            variant="outlined"
-            sx={{
-              mb: 5,
-              borderColor: 'rgba(76, 175, 80, 0.5)',
-              color: acento('#4caf50', modo),
-              backgroundColor: 'rgba(76, 175, 80, 0.08)',
-              fontWeight: 600,
-              px: 1,
-            }}
-          />
-
-          {/* Titular principal */}
-          <Typography
-            variant="h1"
-            sx={{
-              mb: 2,
-              fontSize: { xs: '2.8rem', sm: '4rem', md: '5.5rem' },
-              fontWeight: 900,
-              lineHeight: 1.05,
-              letterSpacing: '-2px',
-              color: 'text.primary',
-            }}
-          >
-            Tu negocio merece{' '}
-            <Box
-              component="span"
-              sx={{
-                position: 'relative',
-                display: 'inline-block',
-                background: isDark
-                  ? 'linear-gradient(90deg, #2979FF 0%, #00E5FF 100%)'
-                  : 'linear-gradient(90deg, #1557CC 0%, #00687A 100%)',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              tecnología
-              {/* Línea subrayado animada */}
-              <Box sx={{
-                position: 'absolute',
-                bottom: { xs: 2, md: 4 },
-                left: 0,
-                right: 0,
-                height: { xs: 3, md: 4 },
-                background: 'linear-gradient(90deg, #2979FF, #00E5FF)',
-                borderRadius: 2,
-                animation: 'glow 3s ease-in-out infinite',
-                '@keyframes glow': {
-                  '0%, 100%': { opacity: 1, boxShadow: '0 0 10px rgba(41,121,255,0.5)' },
-                  '50%': { opacity: 0.7, boxShadow: '0 0 20px rgba(0,229,255,0.8)' },
-                },
-              }} />
-            </Box>
-            {' '}de verdad
-          </Typography>
-
-          {/* Subtítulo */}
-          <Typography
-            variant="h5"
-            component="p"
-            sx={{
-              mb: 6,
-              fontWeight: 400,
-              fontSize: { xs: '1.1rem', md: '1.35rem' },
-              lineHeight: 1.6,
-              color: 'text.secondary',
-              maxWidth: 620,
-              mx: 'auto',
-            }}
-          >
-            Desarrollo web, apps y automatización a medida desde Talca, Chile.
-            <br />
-            Resultados que se notan en tu negocio.
-          </Typography>
-
-          {/* CTAs */}
-          <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap', mb: 8 }}>
-            <Button
-              variant="contained"
-              size="large"
-              href="#proyectos"
-              endIcon={<ArrowForwardIcon />}
-              sx={{
-                px: 4,
-                py: 1.8,
-                fontSize: '1rem',
-                fontWeight: 700,
-                background: 'linear-gradient(90deg, #1F6BEB 0%, #0046CB 100%)',
-                '&:hover': {
-                  opacity: 0.9,
-                  transform: 'translateY(-3px)',
-                },
-                transition: 'all 0.25s ease',
-              }}
-            >
-              Ver mis trabajos
-            </Button>
-            <Button
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, py: { xs: 5, md: 8 } }}>
+        <Grid container spacing={{ xs: 5, md: 6 }} alignItems="center">
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Chip
+              icon={<FiberManualRecordIcon sx={{ fontSize: '10px !important', color: '#4caf50 !important' }} />}
+              label="Disponible para proyectos"
               variant="outlined"
-              size="large"
-              href="#contacto"
               sx={{
-                px: 4,
-                py: 1.8,
-                fontSize: '1rem',
+                mb: 3,
+                borderColor: 'rgba(76, 175, 80, 0.5)',
+                color: acento('#4caf50', modo),
+                backgroundColor: 'rgba(76, 175, 80, 0.08)',
                 fontWeight: 600,
-                borderColor: 'rgba(41, 121, 255, 0.6)',
-                color: 'text.primary',
-                backdropFilter: 'blur(8px)',
-                backgroundColor: 'rgba(41,121,255,0.05)',
-                '&:hover': {
-                  borderColor: '#2979FF',
-                  backgroundColor: 'rgba(41, 121, 255, 0.1)',
-                  transform: 'translateY(-3px)',
-                },
-                transition: 'all 0.25s ease',
+                px: 1,
               }}
+            />
+            <Typography
+              variant="h1"
+              sx={{ mb: 2.5, fontSize: { xs: '2.4rem', sm: '3rem', lg: '3.6rem' }, lineHeight: 1.1, textWrap: 'balance', color: 'text.primary' }}
             >
-              Contáctame
-            </Button>
-          </Box>
-
-          <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center', flexWrap: 'wrap' }}>
-            {[
-              { icon: 'nextjs/nextjs-original', name: 'Next.js', invert: true },
-              { icon: 'react/react-original', name: 'React', invert: false },
-              { icon: 'typescript/typescript-original', name: 'TypeScript', invert: false },
-              { icon: 'nodejs/nodejs-original', name: 'Node.js', invert: false },
-              { icon: 'postgresql/postgresql-original', name: 'PostgreSQL', invert: false },
-              { icon: 'amazonwebservices/amazonwebservices-original-wordmark', name: 'AWS', invert: true },
-              { icon: 'react/react-original', name: 'React Native', invert: false },
-            ].map((tech) => (
+              Páginas web y sistemas que{' '}
               <Box
-                key={tech.name}
+                component="span"
                 sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 1,
-                  backgroundColor: 'rgba(41,121,255,0.07)',
-                  border: '1px solid rgba(41,121,255,0.18)',
-                  borderRadius: '50px',
-                  px: '14px',
-                  py: '8px',
+                  background: isDark
+                    ? 'linear-gradient(90deg, #2979FF 0%, #00E5FF 100%)'
+                    : 'linear-gradient(90deg, #1557CC 0%, #00687A 100%)',
+                  backgroundClip: 'text',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
                 }}
               >
-                <Box
-                  component="img"
-                  src={`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/${tech.icon}.svg`}
-                  alt={tech.name}
-                  width={24}
-                  height={24}
-                  sx={{
-                    display: 'block',
-                    flexShrink: 0,
-                    ...(tech.invert && isDark && { filter: 'invert(1)' }),
-                  }}
-                />
-                <Typography
-                  variant="caption"
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: '0.78rem',
-                    color: 'text.secondary',
-                    letterSpacing: '0.02em',
-                    lineHeight: 1,
-                  }}
-                >
-                  {tech.name}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Container>
+                le ahorran trabajo
+              </Box>{' '}
+              a tu pyme
+            </Typography>
+            <Typography
+              variant="h5"
+              component="p"
+              sx={{ mb: 4, fontWeight: 400, fontSize: { xs: '1.05rem', md: '1.2rem' }, lineHeight: 1.6, color: 'text.secondary', maxWidth: 520 }}
+            >
+              Sitios, tiendas online, sistemas a medida y automatización. Hablas directo con quien lo desarrolla, desde
+              Talca para todo Chile.
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 2.5 }}>
+              <Button
+                variant="contained"
+                size="large"
+                href={ENLACE_WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                startIcon={<WhatsAppIcon />}
+                sx={{ px: 3.5, py: 1.6, fontSize: '1rem', fontWeight: 700 }}
+              >
+                Cotizar por WhatsApp
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                href="#proyectos"
+                endIcon={<ArrowForwardIcon />}
+                sx={{ px: 3.5, py: 1.6, fontSize: '1rem', color: 'text.primary', borderColor: 'rgba(41,121,255,0.6)' }}
+              >
+                Ver proyectos
+              </Button>
+            </Box>
+            <Typography variant="body2" color="text.secondary">
+              Cotización sin costo · Respuesta en menos de 24 horas
+            </Typography>
+          </Grid>
 
-      {/* Flecha scroll */}
-      <Box sx={{
-        position: 'absolute',
-        bottom: 32,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        animation: 'bounce 2s infinite',
-        '@keyframes bounce': {
-          '0%, 100%': { transform: 'translateX(-50%) translateY(0)' },
-          '50%': { transform: 'translateX(-50%) translateY(8px)' },
-        },
-      }}>
-        <KeyboardArrowDownIcon sx={{ color: 'text.disabled', fontSize: 32 }} />
-      </Box>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Box sx={{ position: 'relative', pt: { xs: 0, sm: '12%' }, pb: { xs: 0, sm: '20%' } }}>
+              <Box sx={{ display: { xs: 'none', sm: 'block' }, position: 'absolute', top: 0, right: 0, width: '62%' }}>
+                <MarcoNavegador src="/assets/vidrieria.png" alt="Sitio con cotizador para una vidriería" sizes="360px" priority />
+              </Box>
+              <Box sx={{ position: 'relative', width: { xs: '100%', sm: '80%' } }}>
+                <MarcoNavegador
+                  src="/assets/iasocial.webp"
+                  alt="IAsocial, plataforma de contenido para redes sociales"
+                  sizes="(max-width: 600px) 100vw, 460px"
+                  priority
+                />
+              </Box>
+              <Box sx={{ display: { xs: 'none', sm: 'block' }, position: 'absolute', bottom: 0, right: 0, width: '56%' }}>
+                <MarcoNavegador src="/assets/proyecto-sistema.png" alt="Panel de gestión de activos y préstamos" sizes="320px" priority />
+              </Box>
+            </Box>
+          </Grid>
+        </Grid>
+      </Container>
     </Box>
   )
 }

@@ -28,14 +28,14 @@ const steps = [
     title: 'Desarrollamos juntos',
     description:
       'Trabajamos en etapas cortas. Tú ves el avance real desde el primer día y puedes dar feedback en cada paso.',
-    color: '#69F0AE',
+    color: '#2979FF',
   },
   {
     number: '04',
     title: 'Lanzamos y te acompaño',
     description:
       'Publicamos tu proyecto y te entrego todo: accesos, capacitación y soporte post-lanzamiento para que nunca te quedes solo.',
-    color: '#FFD740',
+    color: '#00E5FF',
   },
 ]
 
@@ -72,7 +72,7 @@ export default function HowIWorkSection() {
           </Typography>
         </Box>
 
-        <Grid container spacing={4}>
+        <Grid container spacing={{ xs: 3, md: 4 }}>
           {steps.map((paso) => ({ ...paso, color: acento(paso.color, modo) })).map((step, index) => (
             <Grid key={step.number} size={{ xs: 12, sm: 6, md: 3 }}>
               <Box
@@ -80,7 +80,8 @@ export default function HowIWorkSection() {
                   position: 'relative',
                   height: '100%',
                   display: 'flex',
-                  flexDirection: 'column',
+                  flexDirection: { xs: 'row', md: 'column' },
+                  gap: { xs: 2, md: 0 },
                 }}
               >
                 {index < steps.length - 1 && (
@@ -108,7 +109,8 @@ export default function HowIWorkSection() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    mb: 3,
+                    flexShrink: 0,
+                    mb: { xs: 0, md: 3 },
                     position: 'relative',
                     zIndex: 1,
                   }}
@@ -125,12 +127,14 @@ export default function HowIWorkSection() {
                   </Typography>
                 </Box>
 
-                <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: 1.5 }}>
-                  {step.title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
-                  {step.description}
-                </Typography>
+                <Box>
+                  <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: { xs: 0.5, md: 1.5 } }}>
+                    {step.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
+                    {step.description}
+                  </Typography>
+                </Box>
               </Box>
             </Grid>
           ))}
