@@ -1,6 +1,6 @@
 # iasmtech
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript) ![MUI](https://img.shields.io/badge/UI-Material%20UI%20v6-007FFF?logo=mui) ![Prisma](https://img.shields.io/badge/ORM-Prisma-2D3748?logo=prisma) ![Postgres](https://img.shields.io/badge/DB-Neon%20Postgres-336791?logo=postgresql) ![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript) ![MUI](https://img.shields.io/badge/UI-Material%20UI%20v6-007FFF?logo=mui) ![Prisma](https://img.shields.io/badge/ORM-Prisma-2D3748?logo=prisma) ![Postgres](https://img.shields.io/badge/DB-Neon%20Postgres-336791?logo=postgresql) ![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)
 
 Página de ventas de servicios informáticos para **Iván Solís Manqueo**, Full Stack Developer radicado en Talca, Chile. Orientada a PYMEs y emprendedores de la Región del Maule: sitios web, e‑commerce, apps móviles, sistemas a medida y automatización.
 
@@ -25,7 +25,7 @@ La mayoría de las PYMEs de la región no tienen presencia digital o dependen de
 
 | Capa | Tecnología |
 |---|---|
-| Framework | Next.js 14 (App Router) |
+| Framework | Next.js 16 (App Router) |
 | Lenguaje | TypeScript (strict) |
 | UI | Material UI v6 (sin Tailwind ni CSS modules) |
 | Base de datos | PostgreSQL (Neon, serverless) |
