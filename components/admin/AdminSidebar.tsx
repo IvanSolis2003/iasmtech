@@ -67,8 +67,8 @@ export default function AdminSidebar() {
                   borderRadius: 2,
                   '&.Mui-selected': {
                     backgroundColor: 'rgba(41, 121, 255, 0.12)',
-                    color: 'primary.main',
-                    '& .MuiListItemIcon-root': { color: 'primary.main' },
+                    color: (theme) => (theme.palette.mode === 'dark' ? 'primary.light' : 'primary.main'),
+                    '& .MuiListItemIcon-root': { color: 'inherit' },
                   },
                   '&:hover': { backgroundColor: 'rgba(41, 121, 255, 0.06)' },
                 }}

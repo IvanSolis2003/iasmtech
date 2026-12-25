@@ -43,6 +43,8 @@ export default async function AdminDashboard() {
               component="a"
               href={card.href}
               sx={{
+                display: 'block',
+                height: '100%',
                 textDecoration: 'none',
                 transition: 'all 0.2s ease',
                 '&:hover': { transform: 'translateY(-4px)', borderColor: `${card.color}40` },
