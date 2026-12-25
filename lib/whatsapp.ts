@@ -1,4 +1,6 @@
 const NUMERO = '56953074204'
-const MENSAJE = 'Hola Iván, me interesa cotizar un proyecto contigo.'
+const MENSAJE = 'Hola Iván, me gustaría consultarte por un proyecto.'
 
-export const ENLACE_WHATSAPP = `https://wa.me/${NUMERO}?text=${encodeURIComponent(MENSAJE)}`
+export function enlaceWhatsApp(mensaje: string = MENSAJE): string {
+  return `https://wa.me/${NUMERO}?text=${encodeURIComponent(mensaje)}`
+}

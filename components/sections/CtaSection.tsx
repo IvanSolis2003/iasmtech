@@ -9,9 +9,13 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import AnimatedBackground from '@/components/ui/AnimatedBackground'
 import { acento, degradadoTexto } from '@/lib/acentos'
-import { ENLACE_WHATSAPP } from '@/lib/whatsapp'
+import { enlaceWhatsApp } from '@/lib/whatsapp'
 
-export default function CtaSection() {
+interface CtaSectionProps {
+  mensaje?: string
+}
+
+export default function CtaSection({ mensaje }: CtaSectionProps) {
   const modo = useTheme().palette.mode
   const colorWhatsApp = acento('#25D366', modo)
   return (
@@ -92,7 +96,7 @@ export default function CtaSection() {
           <Button
             variant="contained"
             size="large"
-            href="#contacto"
+            href="/#contacto"
             endIcon={<ArrowForwardIcon />}
             sx={{
               px: 4,
@@ -105,12 +109,12 @@ export default function CtaSection() {
               transition: 'all 0.2s ease',
             }}
           >
-            Cotizar mi proyecto
+            Cuéntame tu proyecto
           </Button>
           <Button
             variant="outlined"
             size="large"
-            href={ENLACE_WHATSAPP}
+            href={enlaceWhatsApp(mensaje)}
             target="_blank"
             rel="noopener noreferrer"
             startIcon={<WhatsAppIcon />}

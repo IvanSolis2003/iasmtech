@@ -7,11 +7,15 @@ import IconButton from '@mui/material/IconButton'
 import Typography from '@mui/material/Typography'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import CloseIcon from '@mui/icons-material/Close'
-import { ENLACE_WHATSAPP } from '@/lib/whatsapp'
+import { enlaceWhatsApp } from '@/lib/whatsapp'
 
 const STORAGE_KEY = 'wa_bubble_dismissed'
 
-export default function WhatsAppFab() {
+interface WhatsAppFabProps {
+  mensaje?: string
+}
+
+export default function WhatsAppFab({ mensaje }: WhatsAppFabProps) {
   const [bubbleVisible, setBubbleVisible] = useState(false)
 
   useEffect(() => {
@@ -108,7 +112,7 @@ export default function WhatsAppFab() {
 
       <Fab
         component="a"
-        href={ENLACE_WHATSAPP}
+        href={enlaceWhatsApp(mensaje)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"

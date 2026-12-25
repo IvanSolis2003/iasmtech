@@ -8,63 +8,62 @@ const prisma = new PrismaClient({ adapter })
 const posts = [
   {
     slug: 'cuanto-cuesta-sitio-web-chile',
-    title: '¿Cuánto cuesta un sitio web en Chile? Guía completa 2026',
-    excerpt: 'Descubre cuánto cuesta realmente un sitio web en Chile en 2026: desde una landing page hasta un e-commerce y sistemas a medida. Precios reales, factores y consejos para no pagar de más.',
+    title: '¿Cuánto cuesta un sitio web en Chile? De qué depende',
+    excerpt: 'No hay un valor único: depende de lo que necesitas resolver. Estos son los factores que más pesan y lo que conviene tener claro antes de pedir una propuesta.',
     imageUrl: '/assets/blog-costo-sitio-web.jpg',
     published: true,
     publishedAt: new Date('2026-03-01'),
-    content: `## ¿Por qué los precios varían tanto?
+    content: `## ¿Por qué no hay un valor único?
 
-Una de las preguntas más frecuentes que recibo de emprendedores y dueños de negocio en Chile es: *"¿Cuánto cuesta hacer un sitio web?"*. La respuesta honesta siempre depende del alcance, pero para que tengas claridad presupuestaria, en este artículo te desgloso los valores reales de mercado actualizados a 2026.
+Es una de las preguntas más comunes entre emprendedores y dueños de negocio: *"¿Cuánto cuesta hacer un sitio web?"*. La respuesta honesta es que depende de lo que necesitas resolver. Dos páginas que se ven parecidas pueden requerir trabajos muy distintos por dentro.
 
----
-
-## Tipos de proyectos web y rangos de precio en Chile (2026)
-
-### 1. Landing Page o Sitio de Conversión
-**¿Qué es?** Una página enfocada en captar clientes, presentar un servicio específico o promocionar un producto con llamados a la acción claros.
-- **Precio estimado:** $150.000 – $350.000 CLP
-- **Ideal para:** Profesionales independientes, talleres, servicios locales y campañas de venta directa.
-- **Incluye:** Diseño mobile-first de alto impacto, optimización para Google (SEO local), botón de WhatsApp directo, formulario de contacto y hosting rápido.
+En vez de una cifra que no calzaría con tu caso, aquí tienes los factores que más pesan y lo que conviene tener claro antes de pedir una propuesta.
 
 ---
 
-### 2. Sitio Web Corporativo / Empresa
-**¿Qué es?** Un sitio multi-página estructurado: Inicio, Servicios, Nosotros, Portafolio/Catálogo, Blog y Contacto.
-- **Precio estimado:** $350.000 – $850.000 CLP
-- **Ideal para:** Empresas medianas, consultoras, estudios profesionales y PYMES consolidadas.
-- **Incluye:** Panel autogestionable para editar textos e imágenes sin programar, arquitectura SEO avanzada, formulario de cotización y analítica de visitas.
+## Primero, qué tipo de proyecto necesitas
+
+### 1. Página de una sola sección o de conversión
+Presenta un servicio o producto y lleva a una acción clara, como escribir por WhatsApp.
+- **Ideal para:** profesionales independientes, talleres, servicios locales y campañas.
+
+### 2. Sitio de empresa
+Tiene varias páginas: inicio, servicios, nosotros, proyectos, blog y contacto.
+- **Ideal para:** negocios que ya tienen una oferta definida y quieren mostrarla con orden.
+
+### 3. Tienda online
+Suma catálogo, pedidos, stock y, si quieres, pagos en línea.
+- **Ideal para:** marcas, tiendas y productores que venden de forma constante.
+
+### 4. Sistema o aplicación a medida
+Se diseña según cómo trabaja tu negocio: inventarios, reservas, portales privados o reportes.
+- **Ideal para:** equipos que hoy dependen de planillas sueltas o tareas repetidas a mano.
 
 ---
 
-### 3. Tienda Online (E-commerce)
-**¿Qué es?** Una plataforma de venta 24/7 con pasarela de pagos integrada, control de stock y pedidos.
-- **Precio estimado:** $600.000 – $1.800.000 CLP
-- **Ideal para:** Marcas de retail, tiendas de ropa, productos artesanales o importadores.
-- **Incluye:** Carrito de compras, integración Webpay Plus / Mercado Pago, notificaciones automáticas por correo y panel de administración de productos.
+## Los factores que más influyen
+
+1. **Alcance:** cuántas páginas, funciones y tipos de usuario necesita.
+2. **Contenido:** si ya tienes textos y buenas fotos, el trabajo es más corto.
+3. **Diseño:** adaptar una plantilla no es lo mismo que diseñar algo propio.
+4. **Integraciones:** medios de pago, WhatsApp, correo u otros sistemas que ya usas.
+5. **Autonomía:** un panel para editar tú mismo requiere más desarrollo, pero después no dependes de nadie.
+6. **Mantención:** actualizaciones, respaldos y soporte después de publicar.
 
 ---
 
-### 4. Sistemas y Aplicaciones a Medida (Web & Móvil)
-**¿Qué es?** Software diseñado exactamente para los flujos operativos únicos de tu empresa (inventarios, reservas, cotizadores multi-paso, portales privados).
-- **Precio estimado:** $1.000.000 CLP en adelante (según complejidad)
-- **Ideal para:** Negocios que necesitan automatizar tareas repetitivas o reemplazar planillas Excel desordenadas.
+## Qué tener claro antes de pedir una propuesta
 
----
+- Qué problema quieres resolver: que te encuentren, vender, ordenar el trabajo.
+- Quién va a usar el sitio y desde qué dispositivo.
+- Qué es indispensable ahora y qué puede esperar a una segunda etapa.
+- Ejemplos de sitios que te gustan y por qué.
 
-## Factores clave que influyen en el presupuesto
+## Cómo comparar propuestas
 
-1. **Diseño a medida vs Plantillas prediseñadas:** Un sitio hecho a mano con Next.js carga en milisegundos y posiciona mejor en Google que una plantilla pesada de WordPress.
-2. **Integraciones:** Conexiones con pasarelas de pago chilenas (Transbank, Flow, Mercado Pago), APIs de WhatsApp, CRMs o servicios en la nube como AWS.
-3. **Contenido:** Si ya cuentas con fotos de calidad y textos preparados, el tiempo de desarrollo y el costo se reducen notablemente.
+Pide que indiquen qué incluye y qué no, los plazos, quién será dueño del código y del dominio, y qué pasa después de publicar. Revisa también trabajos anteriores que estén en línea.
 
----
-
-## ¿Cómo asegurar el retorno de tu inversión?
-
-Un sitio web no es un gasto decorativo: es un canal de ventas digital que trabaja las 24 horas del día. Antes de contratar a cualquier desarrollador, exige ver trabajos previos reales y asegúrate de que el código te pertenezca al 100%.
-
-¿Tienes en mente un proyecto o necesitas una cotización exacta? Hablemos directamente por WhatsApp o mediante el formulario de contacto para evaluar tu idea sin compromiso.`,
+¿Tienes un proyecto en mente? Escríbeme por WhatsApp o por el formulario de contacto. La primera conversación es sin costo y vemos juntos qué te conviene.`,
   },
   {
     slug: 'automatizacion-ia-para-pymes-chile',
@@ -124,7 +123,7 @@ Si quieres evaluar qué procesos de tu negocio se pueden automatizar, conversemo
 
 Cuando un emprendedor o empresa decide lanzar una aplicación móvil, la primera idea suele ser: *"creemos una app para Google Play y App Store"*. 
 
-Sin embargo, publicar y mantener dos aplicaciones nativas independientes suele costar entre **$3.000.000 y $8.000.000 CLP**, además de lidiar con revisiones de semanas y el pago de comisiones de hasta el 30% a Apple y Google.
+Sin embargo, publicar y mantener dos aplicaciones nativas independientes duplica buena parte del trabajo, además de lidiar con las revisiones de las tiendas y sus comisiones de hasta el 30%.
 
 Aquí es donde las **Progressive Web Apps (PWA)** se han convertido en la opción más inteligente y rentable en 2026.
 

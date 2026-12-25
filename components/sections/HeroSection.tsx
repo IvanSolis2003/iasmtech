@@ -12,7 +12,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import MarcoNavegador from '@/components/ui/MarcoNavegador'
 import { acento } from '@/lib/acentos'
-import { ENLACE_WHATSAPP } from '@/lib/whatsapp'
+import { enlaceWhatsApp } from '@/lib/whatsapp'
 
 export default function HeroSection() {
   const modo = useTheme().palette.mode
@@ -183,13 +183,13 @@ export default function HeroSection() {
               <Button
                 variant="contained"
                 size="large"
-                href={ENLACE_WHATSAPP}
+                href={enlaceWhatsApp()}
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<WhatsAppIcon />}
                 sx={{ px: 3.5, py: 1.6, fontSize: '1rem', fontWeight: 700 }}
               >
-                Cotizar por WhatsApp
+                Consultar por WhatsApp
               </Button>
               <Button
                 variant="outlined"
@@ -202,7 +202,7 @@ export default function HeroSection() {
               </Button>
             </Box>
             <Typography variant="body2" color="text.secondary">
-              Cotización sin costo · Respuesta en menos de 24 horas
+              Primera conversación sin costo · Respuesta en menos de 24 horas
             </Typography>
           </Grid>
 

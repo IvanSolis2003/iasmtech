@@ -12,7 +12,7 @@ La mayoría de las PYMEs de la región no tienen presencia digital o dependen de
 
 ## Features
 
-- **Landing de ventas** — hero, servicios con precio referencial, portafolio filtrable por categoría, sección "sobre mí" y formulario de contacto.
+- **Landing de ventas** — hero, servicios con una página propia cada uno, proyectos destacados, sección "sobre mí" y formulario de contacto.
 - **Blog** con contenido enriquecido: el contenido se escribe en Markdown (encabezados, listas, negritas, tablas, código, citas) y se renderiza a HTML en el servidor con un parser propio, sin dependencias externas.
 - **Formulario de contacto** que guarda el mensaje en la base de datos y envía notificación por email (Resend).
 - **Panel de administración** (`/admin`, protegido con NextAuth) para gestionar:

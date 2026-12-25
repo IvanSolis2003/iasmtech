@@ -20,7 +20,7 @@ const steps = [
     number: '02',
     title: 'Te propongo una solución',
     description:
-      'En 24–48 horas te envío una propuesta clara: qué se va a construir, en cuánto tiempo y a qué costo. Sin sorpresas.',
+      'En 24–48 horas te envío una propuesta clara: qué se va a construir, en cuánto tiempo y cómo vamos a trabajar. Sin sorpresas.',
     color: '#00E5FF',
   },
   {
