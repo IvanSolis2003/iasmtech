@@ -52,12 +52,12 @@ prisma/                  # schema.prisma + seed
 ```
 
 - **Renderizado de contenido**: `components/ui/MarkdownContent.tsx` convierte el Markdown guardado en `BlogPost.content` a HTML (encabezados, listas, tablas, código, citas, enlaces) sin librerías externas.
-- **Autenticación admin**: NextAuth v5 con proveedor de credenciales; el middleware protege todas las rutas bajo `/admin` y `/api/admin`.
+- **Autenticación admin**: NextAuth v5 con proveedor de credenciales; el middleware protege todas las rutas bajo `/admin` y `/api/admin`. El inicio de sesión se bloquea 15 minutos tras 8 intentos por IP o 30 por correo (`lib/limites.ts`).
 - **Datos**: el portafolio y el blog se sirven desde Postgres vía Prisma (a diferencia del [portafolio personal](https://dev.iasmtech.com), que los tiene hardcodeados).
 
 ## Modelo de datos
 
-`User`, `Project` (categoría, stack, destacado), `Contact` (estado del mensaje), `BlogPost` (slug, contenido Markdown, publicado). Ver [prisma/schema.prisma](prisma/schema.prisma).
+`User`, `Project` (categoría, stack, destacado), `Contact` (estado del mensaje), `BlogPost` (slug, contenido Markdown, publicado), `Intento` (límite de intentos del login). Ver [prisma/schema.prisma](prisma/schema.prisma).
 
 ## Puesta en marcha
 

@@ -33,7 +33,11 @@ export default function LoginPage() {
     })
 
     if (result?.error) {
-      setError('Credenciales incorrectas')
+      setError(
+        result.code === 'demasiados-intentos'
+          ? 'Demasiados intentos seguidos. Espera 15 minutos y vuelve a probar'
+          : 'Credenciales incorrectas'
+      )
       setLoading(false)
       return
     }
