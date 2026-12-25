@@ -64,10 +64,10 @@ export default async function BlogAdminPage() {
                   </Typography>
                 </TableCell>
                 <TableCell align="right">
-                  <IconButton href={`/admin/blog/${post.id}`} size="small" sx={{ color: 'text.secondary', mr: 0.5 }}>
+                  <IconButton href={`/admin/blog/${post.id}`} aria-label={`Editar ${post.title}`} size="small" sx={{ color: 'text.secondary', mr: 0.5 }}>
                     <EditIcon fontSize="small" />
                   </IconButton>
-                  <DeleteBlogButton id={post.id} />
+                  <DeleteBlogButton id={post.id} title={post.title} />
                 </TableCell>
               </TableRow>
             ))}

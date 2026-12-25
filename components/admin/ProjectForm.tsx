@@ -116,8 +116,8 @@ export default function ProjectForm({ project }: ProjectFormProps) {
 
         <Grid size={{ xs: 12, md: 4 }}>
           <FormControl fullWidth sx={{ mb: 3 }}>
-            <InputLabel>Categoría</InputLabel>
-            <Select value={form.category} label="Categoría"
+            <InputLabel id="categoria">Categoría</InputLabel>
+            <Select labelId="categoria" value={form.category} label="Categoría"
               onChange={(e) => setForm({ ...form, category: e.target.value as Category })}>
               {CATEGORIES.map((c) => <MenuItem key={c.value} value={c.value}>{c.label}</MenuItem>)}
             </Select>

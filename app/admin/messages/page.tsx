@@ -66,7 +66,7 @@ export default async function MessagesPage() {
                     sx={{ fontSize: '0.7rem' }} />
                 </TableCell>
                 <TableCell align="right">
-                  <IconButton href={`/admin/messages/${msg.id}`} size="small" sx={{ color: 'text.secondary' }}>
+                  <IconButton href={`/admin/messages/${msg.id}`} aria-label={`Ver mensaje de ${msg.name}`} size="small" sx={{ color: 'text.secondary' }}>
                     <VisibilityIcon fontSize="small" />
                   </IconButton>
                 </TableCell>

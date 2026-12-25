@@ -60,7 +60,7 @@ export default async function AdminDashboard() {
                       {card.value}
                     </Typography>
                     {card.badge != null && card.badge > 0 && (
-                      <Typography variant="caption" sx={{ color: '#FF6E40', fontWeight: 600 }}>
+                      <Typography variant="caption" sx={{ color: 'error.main', fontWeight: 600 }}>
                         {card.badge} nuevos sin leer
                       </Typography>
                     )}

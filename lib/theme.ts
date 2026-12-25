@@ -43,6 +43,9 @@ export function buildTheme(mode: PaletteMode) {
           containedPrimary: {
             backgroundColor: mode === 'dark' ? '#1F6BEB' : '#1557CC',
           },
+          containedError: {
+            backgroundColor: '#D32F2F',
+          },
         },
       },
       MuiCard: {
@@ -58,6 +61,12 @@ export function buildTheme(mode: PaletteMode) {
         styleOverrides: {
           root: {
             borderRadius: 50,
+          },
+          colorError: {
+            backgroundColor: '#D32F2F',
+          },
+          colorWarning: {
+            backgroundColor: mode === 'dark' ? '#FFA726' : '#B45309',
           },
         },
       },

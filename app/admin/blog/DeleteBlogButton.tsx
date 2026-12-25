@@ -11,7 +11,7 @@ import Button from '@mui/material/Button'
 import DeleteIcon from '@mui/icons-material/Delete'
 import { useRouter } from 'next/navigation'
 
-export default function DeleteBlogButton({ id }: { id: string }) {
+export default function DeleteBlogButton({ id, title }: { id: string; title: string }) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -25,7 +25,7 @@ export default function DeleteBlogButton({ id }: { id: string }) {
 
   return (
     <>
-      <IconButton size="small" onClick={() => setOpen(true)} sx={{ color: 'error.main' }}>
+      <IconButton size="small" aria-label={`Eliminar ${title}`} onClick={() => setOpen(true)} sx={{ color: 'error.main' }}>
         <DeleteIcon fontSize="small" />
       </IconButton>
       <Dialog open={open} onClose={() => setOpen(false)}>
