@@ -57,6 +57,15 @@ export function buildTheme(mode: PaletteMode) {
           },
         },
       },
+      MuiDialogActions: {
+        styleOverrides: {
+          root: {
+            '& .MuiButton-textPrimary': {
+              color: mode === 'dark' ? '#75A7FF' : '#1557CC',
+            },
+          },
+        },
+      },
       MuiChip: {
         styleOverrides: {
           root: {
