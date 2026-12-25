@@ -1,8 +1,13 @@
-import NextAuth from 'next-auth'
+import NextAuth, { CredentialsSignin } from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
 import { prisma } from './prisma'
+import { LIMITES, anotarIntento, ipDelCliente, olvidarIntentos } from './limites'
 import { authConfig } from '@/auth.config'
+
+class DemasiadosIntentos extends CredentialsSignin {
+  code = 'demasiados-intentos'
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -12,8 +17,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: { label: 'Email', type: 'email' },
         password: { label: 'Password', type: 'password' },
       },
-      authorize: async (credentials) => {
+      authorize: async (credentials, request) => {
         if (!credentials?.email || !credentials?.password) return null
+
+        const claveIp = `entrar:ip:${ipDelCliente(request.headers)}`
+        const claveCorreo = `entrar:correo:${String(credentials.email).trim().toLowerCase()}`
+
+        if (
+          !(await anotarIntento(claveIp, LIMITES.entrarPorIp)) ||
+          !(await anotarIntento(claveCorreo, LIMITES.entrarPorCorreo))
+        ) {
+          throw new DemasiadosIntentos()
+        }
 
         const user = await prisma.user.findUnique({
           where: { email: credentials.email as string },
@@ -27,6 +42,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         )
 
         if (!isValid) return null
+
+        await olvidarIntentos([claveIp, claveCorreo])
 
         return { id: user.id, email: user.email, name: user.name }
       },

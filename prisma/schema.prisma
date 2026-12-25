@@ -59,6 +59,14 @@ model BlogPost {
   updatedAt   DateTime  @updatedAt
 }
 
+model Intento {
+  id        String   @id @default(cuid())
+  clave     String
+  createdAt DateTime @default(now())
+
+  @@index([clave, createdAt])
+}
+
 enum Category {
   WEB
   ECOMMERCE
