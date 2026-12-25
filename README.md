@@ -40,6 +40,7 @@ La mayoría de las PYMEs de la región no tienen presencia digital o dependen de
 ```
 app/
 ├── (public)/            # Landing, blog público
+├── (acceso)/            # Inicio de sesión del panel (/admin/login)
 ├── admin/               # Panel protegido (proyectos, mensajes, blog)
 └── api/                 # Route handlers: contact, projects, blog, admin, auth
 components/
