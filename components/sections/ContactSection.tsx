@@ -17,6 +17,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import EmailIcon from '@mui/icons-material/Email'
 import LocationOnIcon from '@mui/icons-material/LocationOn'
 import SendIcon from '@mui/icons-material/Send'
+import Link from '@mui/material/Link'
 import AnimatedBackground from '@/components/ui/AnimatedBackground'
 import { type ServiceType } from '@/types'
 
@@ -283,6 +284,10 @@ export default function ContactSection() {
                     sx={{ py: 1.5 }}>
                     {status === 'loading' ? 'Enviando...' : 'Enviar mensaje'}
                   </Button>
+                  <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 2 }}>
+                    Uso tus datos solo para responderte. Revisa la{' '}
+                    <Link href="/privacidad">política de privacidad</Link>.
+                  </Typography>
                 </Grid>
               </Grid>
             </Box>

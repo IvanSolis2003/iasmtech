@@ -15,7 +15,7 @@ const faqs = [
   {
     question: '¿Cuánto cuesta un sitio web o sistema?',
     answer:
-      'Depende del alcance del proyecto. Cada caso es distinto, por eso la cotización es siempre personalizada y sin costo. Lo importante es que siempre recibirás una propuesta detallada antes de comprometerte con algo.',
+      'Depende de lo que necesites resolver, y eso lo vemos conversando. La primera conversación no tiene costo y recibirás una propuesta detallada antes de comprometerte con algo.',
   },
   {
     question: '¿Cuánto tiempo demora el desarrollo?',
@@ -23,19 +23,19 @@ const faqs = [
       'Un sitio web simple puede estar listo en 1–2 semanas. Una tienda online o sistema más complejo entre 4 y 8 semanas. Te doy una estimación real desde el primer día, sin prometer plazos imposibles.',
   },
   {
-    question: '¿Puedo pagar en cuotas?',
+    question: '¿Cómo se paga un proyecto?',
     answer:
-      'Sí. Trabajamos con un pago inicial del 50% para comenzar y el resto al entregar el proyecto. Para proyectos más grandes podemos acordar etapas de pago según el avance.',
+      'La forma de pago la conversamos según el tamaño y las etapas del proyecto. Queda por escrito en la propuesta, antes de empezar.',
   },
   {
     question: '¿Qué pasa si necesito cambios después de entregar?',
     answer:
-      'El proyecto incluye una ronda de ajustes sin costo adicional. Luego podemos acordar un plan de mantención mensual o cotizar los cambios puntuales que necesites.',
+      'El proyecto incluye una ronda de ajustes sin costo adicional. Después puedes escribirme directamente y vemos juntos la mantención o los cambios que necesites.',
   },
   {
-    question: '¿Trabajo con clientes fuera de Chile?',
+    question: '¿Trabajas fuera de Talca?',
     answer:
-      'Sí, trabajo de forma 100% remota. He colaborado con clientes en distintas ciudades y países sin ningún problema. La comunicación es fluida por videollamada, WhatsApp o email.',
+      'Sí, trabajo 100% remoto, para todo Chile y también fuera del país. Nos comunicamos por videollamada, WhatsApp o correo.',
   },
   {
     question: '¿Necesito saber de tecnología para trabajar contigo?',

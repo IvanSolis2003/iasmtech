@@ -17,45 +17,16 @@ import BuildIcon from '@mui/icons-material/Build'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import { acento } from '@/lib/acentos'
+import { servicios, type SlugServicio } from '@/lib/servicios'
 
-const services = [
-  {
-    icon: <LanguageIcon sx={{ fontSize: 28 }} />,
-    title: 'Presencia Online Profesional',
-    benefit: 'Que tus clientes te encuentren en Google y confíen en tu negocio desde el primer clic.',
-    color: '#2979FF',
-  },
-  {
-    icon: <StorefrontIcon sx={{ fontSize: 28 }} />,
-    title: 'Vende las 24 horas del día',
-    benefit: 'Tu tienda online trabajando mientras duermes: pagos, stock y pedidos en piloto automático.',
-    color: '#00E5FF',
-  },
-  {
-    icon: <PhoneAndroidIcon sx={{ fontSize: 28 }} />,
-    title: 'Tu negocio en el celular',
-    benefit: 'Una app con tu nombre que tus clientes descargan, usan y recuerdan todos los días.',
-    color: '#2979FF',
-  },
-  {
-    icon: <SettingsIcon sx={{ fontSize: 28 }} />,
-    title: 'Controla tu negocio en un solo lugar',
-    benefit: 'Olvídate de las planillas Excel. Un sistema hecho exactamente para como trabajas tú.',
-    color: '#00E5FF',
-  },
-  {
-    icon: <SmartToyIcon sx={{ fontSize: 28 }} />,
-    title: 'Ahorra tiempo con automatización',
-    benefit: 'Tareas repetitivas que hace una máquina: cotizaciones, avisos por WhatsApp, reportes automáticos.',
-    color: '#2979FF',
-  },
-  {
-    icon: <BuildIcon sx={{ fontSize: 28 }} />,
-    title: 'Tranquilidad post-lanzamiento',
-    benefit: 'Que tu sitio o sistema nunca se caiga. Actualizaciones, respaldos y soporte cuando los necesitas.',
-    color: '#00E5FF',
-  },
-]
+const iconos: Record<SlugServicio, React.ReactElement> = {
+  'paginas-web': <LanguageIcon sx={{ fontSize: 28 }} />,
+  'tiendas-online': <StorefrontIcon sx={{ fontSize: 28 }} />,
+  'apps-moviles': <PhoneAndroidIcon sx={{ fontSize: 28 }} />,
+  'sistemas-a-medida': <SettingsIcon sx={{ fontSize: 28 }} />,
+  automatizacion: <SmartToyIcon sx={{ fontSize: 28 }} />,
+  soporte: <BuildIcon sx={{ fontSize: 28 }} />,
+}
 
 const incluye = [
   'Hecho a medida, sin plantillas genéricas',
@@ -104,10 +75,10 @@ export default function ServicesSection() {
         </Box>
 
         <Grid container spacing={{ xs: 2, md: 3 }}>
-          {services.map((servicio) => {
+          {servicios.map((servicio) => {
             const color = acento(servicio.color, modo)
             return (
-              <Grid key={servicio.title} size={{ xs: 12, sm: 6, md: 4 }}>
+              <Grid key={servicio.slug} size={{ xs: 12, sm: 6, md: 4 }}>
                 <Card
                   sx={{
                     height: '100%',
@@ -131,23 +102,23 @@ export default function ServicesSection() {
                         border: `1px solid ${color}30`,
                       }}
                     >
-                      {servicio.icon}
+                      {iconos[servicio.slug]}
                     </Box>
                     <Typography variant="h6" component="h3" sx={{ fontWeight: 700, lineHeight: 1.3 }}>
-                      {servicio.title}
+                      {servicio.titulo}
                     </Typography>
                   </Box>
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.7, flexGrow: 1 }}>
-                    {servicio.benefit}
+                    {servicio.beneficio}
                   </Typography>
                   <Button
-                    href="#contacto"
+                    href={`/servicios/${servicio.slug}`}
                     size="small"
                     endIcon={<ArrowForwardIcon />}
-                    aria-label={`Cotizar: ${servicio.title}`}
+                    aria-label={`Ver más: ${servicio.nombre}`}
                     sx={{ alignSelf: 'flex-start', ml: -0.75, color }}
                   >
-                    Cotizar
+                    Ver más
                   </Button>
                 </Card>
               </Grid>

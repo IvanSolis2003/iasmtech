@@ -84,7 +84,7 @@ export default function Navbar() {
               href="/#contacto"
               sx={{ ml: 1 }}
             >
-              Cotizar proyecto
+              Conversemos
             </Button>
           </Box>
 
@@ -141,7 +141,7 @@ export default function Navbar() {
               href="/#contacto"
               onClick={() => setMobileOpen(false)}
             >
-              Cotizar proyecto
+              Conversemos
             </Button>
           </ListItem>
         </List>
