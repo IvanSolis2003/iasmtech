@@ -1,7 +1,12 @@
 'use client'
 
+import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
+import AppBar from '@mui/material/AppBar'
+import Toolbar from '@mui/material/Toolbar'
+import Drawer from '@mui/material/Drawer'
+import IconButton from '@mui/material/IconButton'
 import Box from '@mui/material/Box'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
@@ -17,6 +22,7 @@ import MailIcon from '@mui/icons-material/Mail'
 import ArticleIcon from '@mui/icons-material/Article'
 import LogoutIcon from '@mui/icons-material/Logout'
 import CodeIcon from '@mui/icons-material/Code'
+import MenuIcon from '@mui/icons-material/Menu'
 
 const navItems = [
   { label: 'Dashboard', href: '/admin', icon: <DashboardIcon fontSize="small" /> },
@@ -27,28 +33,20 @@ const navItems = [
 
 export default function AdminSidebar() {
   const pathname = usePathname()
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  return (
-    <Box
-      sx={{
-        width: 240,
-        height: '100vh',
-        position: 'fixed',
-        left: 0,
-        top: 0,
-        backgroundColor: 'background.paper',
-        borderRight: '1px solid rgba(41, 121, 255, 0.15)',
-        display: 'flex',
-        flexDirection: 'column',
-        zIndex: 100,
-      }}
-    >
-      <Box sx={{ p: 3, display: 'flex', alignItems: 'center', gap: 1 }}>
-        <CodeIcon sx={{ color: 'primary.main' }} />
-        <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
-          iasm<Box component="span" sx={{ color: 'primary.main' }}>tech</Box>
-        </Typography>
-      </Box>
+  const marca = (
+    <>
+      <CodeIcon sx={{ color: 'primary.main' }} />
+      <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+        iasm<Box component="span" sx={{ color: 'primary.main' }}>tech</Box>
+      </Typography>
+    </>
+  )
+
+  const contenido = (
+    <>
+      <Box sx={{ p: 3, display: 'flex', alignItems: 'center', gap: 1 }}>{marca}</Box>
 
       <Divider sx={{ borderColor: 'rgba(41, 121, 255, 0.1)' }} />
 
@@ -64,6 +62,7 @@ export default function AdminSidebar() {
               <ListItemButton
                 href={item.href}
                 selected={isActive}
+                onClick={() => setMobileOpen(false)}
                 sx={{
                   borderRadius: 2,
                   '&.Mui-selected': {
@@ -104,6 +103,62 @@ export default function AdminSidebar() {
           Cerrar sesión
         </Button>
       </Box>
-    </Box>
+    </>
+  )
+
+  return (
+    <>
+      <AppBar
+        position="fixed"
+        elevation={0}
+        sx={{
+          display: { md: 'none' },
+          color: 'text.primary',
+          backgroundColor: 'background.paper',
+          backgroundImage: 'none',
+          borderBottom: '1px solid rgba(41, 121, 255, 0.15)',
+        }}
+      >
+        <Toolbar sx={{ gap: 1 }}>
+          <IconButton edge="start" color="inherit" onClick={() => setMobileOpen(true)} aria-label="Abrir menú">
+            <MenuIcon />
+          </IconButton>
+          {marca}
+        </Toolbar>
+      </AppBar>
+
+      <Drawer
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        sx={{ display: { md: 'none' } }}
+        PaperProps={{
+          sx: {
+            width: 240,
+            backgroundColor: 'background.paper',
+            backgroundImage: 'none',
+            borderRight: '1px solid rgba(41, 121, 255, 0.15)',
+          },
+        }}
+      >
+        {contenido}
+      </Drawer>
+
+      <Box
+        sx={{
+          width: 240,
+          height: '100vh',
+          position: 'fixed',
+          left: 0,
+          top: 0,
+          backgroundColor: 'background.paper',
+          borderRight: '1px solid rgba(41, 121, 255, 0.15)',
+          display: { xs: 'none', md: 'flex' },
+          flexDirection: 'column',
+          zIndex: 100,
+        }}
+      >
+        {contenido}
+      </Box>
+    </>
   )
 }
