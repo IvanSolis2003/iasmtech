@@ -30,7 +30,7 @@ export default async function MessagesPage() {
         {messages.filter((m) => m.status === 'NUEVO').length} nuevos · {messages.length} en total
       </Typography>
 
-      <TableContainer component={Paper} sx={{ backgroundColor: 'background.paper', border: '1px solid rgba(41,121,255,0.15)' }}>
+      <TableContainer component={Paper} tabIndex={0} role="region" aria-label="Lista de mensajes" sx={{ backgroundColor: 'background.paper', border: '1px solid rgba(41,121,255,0.15)' }}>
         <Table>
           <TableHead>
             <TableRow sx={{ '& th': { fontWeight: 700, color: 'text.secondary', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1 } }}>

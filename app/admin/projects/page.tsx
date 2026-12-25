@@ -52,7 +52,7 @@ export default async function ProjectsPage() {
                   </Typography>
                 </TableCell>
                 <TableCell>
-                  <Chip label={project.category} size="small" sx={{ backgroundColor: 'rgba(41,121,255,0.1)', color: 'primary.main', fontSize: '0.7rem' }} />
+                  <Chip label={project.category} size="small" sx={{ backgroundColor: 'rgba(41,121,255,0.1)', color: 'text.primary', fontSize: '0.7rem' }} />
                 </TableCell>
                 <TableCell>
                   <Typography variant="caption" color="text.secondary">
